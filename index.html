@@ -213,30 +213,30 @@ footer{color:var(--ink-3);font-size:13px;margin-top:64px}
   </article>
 
   <article class="card">
-    <div class="metric"><span class="num">4–6 / 8</span><span class="what">duplicates found across runs; 1 false positive in 20 in the latest</span></div>
+    <div class="metric"><span class="num">4 / 8</span><span class="what">duplicates found, the same 4 in each of 5 repeats; 1 false positive in 20</span></div>
     <div>
       <h3><a href="https://github.com/MishallAshraf/issue-triage-agent">issue-triage-agent <span class="arrow">↗</span></a></h3>
       <div class="sub">Agent · LangGraph, human approval gate</div>
       <div class="body">
         <p>An agent that triages GitHub issues. Every write needs human approval, it uses hybrid search to find related issues, and a stronger model double-checks possible duplicates. A 28-case eval suite runs in CI, so a change that makes it worse fails the build.</p>
-        <p>The gate currently fails on duplicate recall, and I've left it that way. Across three runs with almost no change to the logic, recall went 6, 5, then 4 of 8. With 8 cases, one flipped answer moves it by 12.5 points, so lowering the threshold would only hide the noise. The next step is repeated runs that report a range.</p>
+        <p>The gate fails on duplicate recall, and I've left it that way. Before the last run I wrote down a stopping rule: run each duplicate case 5 times, change nothing after seeing the result, and keep the threshold. Recall came out at 20 of 40, and every case went 5 of 5 or 0 of 5. So the misses are systematic, not noise: the earlier swings came from my own changes between runs.</p>
       </div>
-      <p class="lesson"><b>Lesson:</b> one run of an LLM eval is a sample, not a result.</p>
+      <p class="lesson"><b>Lesson:</b> repeat a run before you call a result noise. Mine turned out to be systematic.</p>
       <ul class="tags"><li>LangGraph</li><li>Hybrid search</li><li>CI evals</li><li>Python</li></ul>
     </div>
   </article>
 
   <article class="card">
-    <div class="metric"><span class="num">hit@4 · MRR</span><span class="what">retrieval compared on accuracy and latency</span></div>
+    <div class="metric"><span class="num">0 → 24 / 30</span><span class="what">questions finding their textbook page in the top 5</span></div>
     <div>
-      <h3><a href="https://github.com/MishallAshraf/agentic-rag-langgraph">agentic-rag-langgraph <span class="arrow">↗</span></a></h3>
-      <div class="sub">RAG agent · in progress</div>
+      <h3><a href="https://github.com/MishallAshraf/agentic-rag-langgraph">Lampus <span class="arrow">↗</span></a></h3>
+      <div class="sub">Math tutor · LangGraph, Postgres + pgvector, FastAPI</div>
       <div class="body">
-        <p>A LangGraph agent that uses RAG as one of its tools over PDF documents. It combines BM25 and vector search with reranking, keeps conversation memory in SQLite, exposes notes through an MCP server, and defines each bot in YAML. The first bot is a study assistant.</p>
-        <p>A FastAPI backend streams each step of the agent to a React frontend, so you can watch it search, check its answer against the sources, and cite them.</p>
+        <p>A math tutor for students in Pakistan, in English and Roman Urdu. It answers from one textbook with page citations, checks its own arithmetic with SymPy, and gives hints rather than answers. Answers given away went from 24 of 24 to 0, and wrong worked solutions flagged from 14 to 20 of 20, on small test sets I wrote for it.</p>
+        <p>It runs on a bot-builder engine I built under it: a LangGraph agent with guards and a fact check, Postgres with pgvector, Redis, and a FastAPI backend streaming to a React app. Each bot is one YAML file, and every significant choice has a written decision record.</p>
         <p><a class="try" href="demos/rag/">Try the replay demo →</a></p>
       </div>
-      <ul class="tags"><li>LangGraph</li><li>Chroma</li><li>BM25</li><li>Reranking</li><li>MCP</li></ul>
+      <ul class="tags"><li>LangGraph</li><li>Postgres</li><li>pgvector</li><li>FastAPI</li><li>React</li><li>SymPy</li></ul>
     </div>
   </article>
 
