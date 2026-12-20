@@ -9,20 +9,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+/* Dark is the default; the toggle switches to light. */
 :root{
+  --bg:#0a0e0d; --surface:#111816; --ink:#e9eeeb; --ink-2:#a8b4ae; --ink-3:#6d7a74;
+  --line:#1e2a26; --accent:#3ee0b0; --accent-soft:rgba(62,224,176,.1); --bar:#22302b;
+  --glow:rgba(62,224,176,.4); --halo:rgba(62,224,176,.09);
+}
+:root[data-theme="light"]{
   --bg:#f7f6f2; --surface:#ffffff; --ink:#1c1b19; --ink-2:#55524c; --ink-3:#8a867e;
   --line:#e4e1d9; --accent:#1f6f5c; --accent-soft:#e3efe9; --bar:#d9d5cb;
+  --glow:transparent; --halo:rgba(31,111,92,.05);
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#141413; --surface:#1c1c1a; --ink:#ecebe6; --ink-2:#b3afa6; --ink-3:#7f7b73;
-    --line:#2c2b28; --accent:#6cc4a6; --accent-soft:#1d2e28; --bar:#34332f;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#141413; --surface:#1c1c1a; --ink:#ecebe6; --ink-2:#b3afa6; --ink-3:#7f7b73;
-  --line:#2c2b28; --accent:#6cc4a6; --accent-soft:#1d2e28; --bar:#34332f;
-}
+html{color-scheme:dark}
+html[data-theme="light"]{color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -124,6 +123,51 @@ p{margin:0 0 14px}
 .skills dt{font-size:14px;color:var(--ink-3)}
 .skills dd{margin:0;font-size:15px;color:var(--ink-2)}
 
+/* fx 1: agent flow diagram */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 14px;font-family:"IBM Plex Mono",monospace;font-size:12px}
+.fl-s{padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink-3);transition:color .3s,border-color .3s,background .3s,box-shadow .3s}
+.fl-s.done{color:var(--ink-2)}
+.fl-s.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.fl-a{color:var(--ink-3)}
+.fl-gate em{font-style:normal;margin-left:6px}
+.fl-gate.wait{animation:fl-pulse 1s ease-in-out infinite}
+@keyframes fl-pulse{50%{box-shadow:0 0 0 4px var(--accent-soft)}}
+
+/* fx 2: count-up numbers (styles not needed) */
+
+/* fx 3: fade in on scroll, lift on hover */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease,background .2s,border-color .2s,box-shadow .2s}
+.rv.in{opacity:1;transform:none}
+.card:hover,.card.rv.in:hover{transform:translateY(-3px);box-shadow:0 10px 24px -16px rgba(0,0,0,.35)}
+
+/* fx 4: typing line and arrow nudge */
+.typed{font-size:13px;color:var(--ink-3);margin:8px 0 0;min-height:1.6em}
+.caret{display:inline-block;width:7px;height:1em;background:var(--accent);margin-left:2px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.try .ta{display:inline-block;transition:transform .2s}
+.try:hover .ta{transform:translateX(4px)}
+
+/* fx 5: 3D embedding background in the sidebar (desktop only) */
+.emb{display:none}
+@media(min-width:960px){
+  .emb{display:block;position:absolute;left:-40px;right:-24px;top:50%;bottom:10%;width:calc(100% + 64px);height:40%;pointer-events:none;z-index:0;
+    -webkit-mask-image:linear-gradient(to bottom,transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 25%,#000 75%,transparent)}
+  .side nav,.side .links{position:relative;z-index:1}
+}
+
+/* glow: a soft light behind the page and on the accent pieces */
+body{background:radial-gradient(900px 520px at 8% -8%,var(--halo),transparent 65%),radial-gradient(700px 500px at 100% 110%,var(--halo),transparent 60%),var(--bg);background-attachment:fixed}
+.side h1{background:linear-gradient(100deg,var(--ink) 55%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric .num{text-shadow:0 0 22px var(--glow)}
+.motto{border:1px solid var(--accent-soft);box-shadow:0 0 18px -6px var(--glow)}
+.try{box-shadow:0 0 22px -4px var(--glow);transition:box-shadow .2s,opacity .2s}
+.try:hover{box-shadow:0 0 30px -2px var(--glow)}
+nav.toc a.on::before,nav.toc a:hover::before{background:var(--accent);box-shadow:0 0 8px var(--glow)}
+.now .dot{box-shadow:0 0 10px var(--glow)}
+.fl-s.on{box-shadow:0 0 14px -2px var(--glow)}
+.caret{box-shadow:0 0 8px var(--glow)}
+.card:hover,.card.rv.in:hover{border-color:var(--line);box-shadow:0 12px 30px -18px rgba(0,0,0,.6),0 0 0 1px var(--accent-soft)}
+
 footer{color:var(--ink-3);font-size:13px;margin-top:64px}
 .theme{background:none;border:1px solid var(--line);color:var(--ink-2);border-radius:6px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer}
 </style>
@@ -134,6 +178,8 @@ footer{color:var(--ink-3);font-size:13px;margin-top:64px}
 <header class="side">
   <h1>Mishal Ashraf</h1>
   <p class="role">AI Engineer</p>
+  <!-- fx 4: typing line -->
+  <p class="typed mono" aria-hidden="true">building <span id="typed">RAG pipelines</span><span class="caret"></span></p>
   <p class="pitch">I build LLM applications (RAG, tool-calling and multi-agent systems) and the evaluations that show whether they work.</p>
   <span class="motto mono">every claim comes with a number</span>
   <nav class="toc" aria-label="Sections">
@@ -143,6 +189,8 @@ footer{color:var(--ink-3);font-size:13px;margin-top:64px}
     <a href="#experience">Experience</a>
     <a href="#research">Research</a>
   </nav>
+  <!-- fx 5: 3D embedding background -->
+  <canvas class="emb" id="emb" aria-hidden="true"></canvas>
   <div class="links">
     <a class="cvbtn" href="Mishal_Ashraf_CV.pdf">CV (PDF)</a>
     <a href="https://github.com/MishallAshraf">GitHub</a>
@@ -173,7 +221,7 @@ footer{color:var(--ink-3);font-size:13px;margin-top:64px}
   <h2>Projects</h2>
 
   <article class="card">
-    <div class="metric"><span class="num">65.9%</span><span class="what">of questions silently returned no results</span></div>
+    <div class="metric"><span class="num"><span class="cu" data-to="65.9" data-dec="1">65.9</span>%</span><span class="what">of questions silently returned no results</span></div>
     <div>
       <h3><a href="https://github.com/MishallAshraf/filtered-retrieval-bench">filtered-retrieval-bench <span class="arrow">↗</span></a></h3>
       <div class="sub">Benchmark · pgvector, Supabase, Row Level Security</div>
@@ -183,7 +231,7 @@ footer{color:var(--ink-3);font-size:13px;margin-top:64px}
           <a href="img/rls-results-by-user.png"><img src="img/rls-results-by-user.png" width="1680" height="920" loading="lazy" alt="Bar chart: with default settings, a user who owns 50% of the table gets all 10 results, but at 10% they get 3.97, at 5% 1.98, at 1% 0.39 and at 0.1% 0.05. With the fix, every user gets all 10."></a>
           <figcaption>The smaller a user's share of the table, the fewer results they get back, with no error. With the fix, everyone gets all 10.</figcaption>
         </figure>
-        <p><a class="try" href="demos/rls/">Try the interactive explorer →</a></p>
+        <p><a class="try" href="demos/rls/">Try the interactive explorer <span class="ta">→</span></a></p>
         <p>I then turned it into a regression eval for AI coding agents, submitted to Supabase (<a href="https://github.com/supabase/evals/pull/488">open PR #488</a>). It caught Claude Code returning results in the wrong order.</p>
       </div>
       <p class="lesson"><b>Lesson:</b> the worst retrieval bugs don't throw errors. They just return less.</p>
@@ -192,12 +240,21 @@ footer{color:var(--ink-3);font-size:13px;margin-top:64px}
   </article>
 
   <article class="card">
-    <div class="metric"><span class="num">4 / 8</span><span class="what">duplicates found, the same 4 in each of 5 repeats; 1 false positive in 20</span></div>
+    <div class="metric"><span class="num"><span class="cu" data-to="4">4</span> / 8</span><span class="what">duplicates found, the same 4 in each of 5 repeats; 1 false positive in 20</span></div>
     <div>
       <h3><a href="https://github.com/MishallAshraf/issue-triage-agent">issue-triage-agent <span class="arrow">↗</span></a></h3>
       <div class="sub">Agent · LangGraph, human approval gate</div>
       <div class="body">
         <p>An agent that triages GitHub issues. Every write needs human approval, it uses hybrid search to find related issues, and a stronger model double-checks possible duplicates. A 28-case eval suite runs in CI, so a change that makes it worse fails the build.</p>
+        <!-- fx 1: agent flow diagram -->
+        <div class="flow" id="flow" role="img" aria-label="A write goes from new issue to agent, search, duplicate check, then waits at the approval gate before reaching the outbox.">
+          <span class="fl-s">New issue</span><span class="fl-a">→</span>
+          <span class="fl-s">Agent</span><span class="fl-a">→</span>
+          <span class="fl-s">Search</span><span class="fl-a">→</span>
+          <span class="fl-s">Duplicate check</span><span class="fl-a">→</span>
+          <span class="fl-s fl-gate">Approval gate<em id="gate-say"></em></span><span class="fl-a">→</span>
+          <span class="fl-s">Outbox</span>
+        </div>
         <p>The gate fails on duplicate recall, and I've left it that way. Before the last run I wrote down a stopping rule: run each duplicate case 5 times, change nothing after seeing the result, and keep the threshold. Recall came out at 20 of 40, and every case went 5 of 5 or 0 of 5. So the misses are systematic, not noise: the earlier swings came from my own changes between runs.</p>
       </div>
       <p class="lesson"><b>Lesson:</b> repeat a run before you call a result noise. Mine turned out to be systematic.</p>
@@ -206,14 +263,14 @@ footer{color:var(--ink-3);font-size:13px;margin-top:64px}
   </article>
 
   <article class="card">
-    <div class="metric"><span class="num">0 → 24 / 30</span><span class="what">questions finding their textbook page in the top 5</span></div>
+    <div class="metric"><span class="num">0 → <span class="cu" data-to="24">24</span> / 30</span><span class="what">questions finding their textbook page in the top 5</span></div>
     <div>
       <h3><a href="https://github.com/MishallAshraf/agentic-rag-langgraph">Lampus <span class="arrow">↗</span></a></h3>
       <div class="sub">Math tutor · LangGraph, Postgres + pgvector, FastAPI</div>
       <div class="body">
         <p>A math tutor for students in Pakistan, in English and Roman Urdu. It answers from one textbook with page citations, checks its own arithmetic with SymPy, and gives hints rather than answers. Answers given away went from 24 of 24 to 0, and wrong worked solutions flagged from 14 to 20 of 20, on small test sets I wrote for it.</p>
         <p>It runs on a bot-builder engine I built under it: a LangGraph agent with guards and a fact check, Postgres with pgvector, Redis, and a FastAPI backend streaming to a React app. Each bot is one YAML file, and every significant choice has a written decision record.</p>
-        <p><a class="try" href="demos/rag/">Try the replay demo →</a></p>
+        <p><a class="try" href="demos/rag/">Try the replay demo <span class="ta">→</span></a></p>
       </div>
       <ul class="tags"><li>LangGraph</li><li>Postgres</li><li>pgvector</li><li>FastAPI</li><li>React</li><li>SymPy</li></ul>
     </div>
@@ -309,10 +366,113 @@ document.querySelectorAll('main section').forEach(s=>obs.observe(s));
 const root=document.documentElement;
 try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t;}catch(e){}
 document.getElementById('theme').addEventListener('click',()=>{
-  const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  const dark=root.dataset.theme!=='light';  // dark unless light was chosen
   root.dataset.theme=dark?'light':'dark';
   try{localStorage.setItem('theme',root.dataset.theme);}catch(e){}
 });
+
+// Visitors who turn off animations in their device settings get the static page.
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const onView=(el,fn,opts)=>{const o=new IntersectionObserver(es=>es.forEach(e=>fn(e.isIntersecting,e.target)),opts);o.observe(el);return o;};
+
+// fx 1: agent flow diagram, a write stepping through to the approval gate
+(()=>{
+  const flow=document.getElementById('flow');if(!flow)return;
+  const st=[...flow.querySelectorAll('.fl-s')],gate=flow.querySelector('.fl-gate'),say=document.getElementById('gate-say');
+  if(calm){st.forEach(s=>s.classList.add('done'));say.textContent=' ✓ approved';return;}
+  let visible=false,running=false;
+  async function loop(){
+    running=true;
+    while(visible){
+      st.forEach(s=>s.classList.remove('on','done','wait'));say.textContent='';
+      for(const s of st){
+        if(!visible)break;
+        s.classList.add('on');
+        if(s===gate){gate.classList.add('wait');say.textContent=' waiting for a human…';await sleep(1800);
+          gate.classList.remove('wait');say.textContent=' ✓ approved';await sleep(700);}
+        else await sleep(650);
+        s.classList.remove('on');s.classList.add('done');
+      }
+      await sleep(1600);
+    }
+    running=false;
+  }
+  onView(flow,v=>{visible=v;if(v&&!running)loop();},{threshold:.5});
+})();
+
+// fx 2: numbers count up once when their card scrolls into view
+(()=>{
+  if(calm)return;
+  document.querySelectorAll('.cu').forEach(el=>{
+    const to=parseFloat(el.dataset.to),dec=+(el.dataset.dec||0);el.textContent=(0).toFixed(dec);
+    const o=onView(el,v=>{if(!v)return;o.disconnect();const t0=performance.now();
+      const tick=t=>{const k=Math.min(1,(t-t0)/1000),e=1-Math.pow(1-k,3);el.textContent=(to*e).toFixed(dec);if(k<1)requestAnimationFrame(tick);};
+      requestAnimationFrame(tick);},{threshold:.6});
+  });
+})();
+
+// fx 3: cards, posts and jobs fade in as they scroll into view
+(()=>{
+  if(calm)return;
+  document.querySelectorAll('.card,.post,.job,.paper').forEach(el=>{
+    el.classList.add('rv');
+    const o=onView(el,v=>{if(v){el.classList.add('in');o.disconnect();}},{rootMargin:'0px 0px -8% 0px'});
+  });
+})();
+
+// fx 4: typing line under the role
+(()=>{
+  const el=document.getElementById('typed');if(!el||calm)return;
+  const words=['RAG pipelines','tool-calling agents','evals that catch regressions','LLM observability'];
+  (async()=>{let i=0;await sleep(1800);
+    for(;;){const w=words[i];
+      for(let n=el.textContent.length;n>0;n--){el.textContent=el.textContent.slice(0,-1);await sleep(28);}
+      i=(i+1)%words.length;const nw=words[i];
+      for(let n=1;n<=nw.length;n++){el.textContent=nw.slice(0,n);await sleep(55);}
+      await sleep(2200);}
+  })();
+})();
+
+// fx 5: 3D embedding background, points drifting into clusters and slowly turning
+(()=>{
+  const cv=document.getElementById('emb'),wide=matchMedia('(min-width: 960px)');
+  if(!cv||calm)return;
+  if(wide.matches)start();else wide.addEventListener('change',function f(){if(wide.matches){wide.removeEventListener('change',f);start();}});
+  function start(){
+  const ctx=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);
+  const rnd=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
+  const centers=[[-.8,.3,.2],[.7,.5,-.4],[.2,-.6,.6],[.5,-.2,-.9]];
+  const pts=[];
+  centers.forEach((c,ci)=>{for(let i=0;i<45;i++)pts.push({ci,
+    s:[(Math.random()-.5)*3.2,(Math.random()-.5)*3.2,(Math.random()-.5)*3.2],
+    t:[c[0]+rnd()*.22,c[1]+rnd()*.22,c[2]+rnd()*.22]});});
+  pts.forEach(p=>{let best=null,bd=1e9;pts.forEach(q=>{if(q===p||q.ci!==p.ci)return;
+    const d=(p.t[0]-q.t[0])**2+(p.t[1]-q.t[1])**2+(p.t[2]-q.t[2])**2;if(d<bd){bd=d;best=q;}});p.nn=best;});
+  let W=0,H=0,color='#1f6f5c',frame=0,ang=0,t0=performance.now(),run=true;
+  const size=()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;};
+  new ResizeObserver(size).observe(cv);size();
+  document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)requestAnimationFrame(draw);});
+  function proj(p,k){
+    const e=1-Math.pow(1-k,3),x0=p.s[0]+(p.t[0]-p.s[0])*e,y0=p.s[1]+(p.t[1]-p.s[1])*e,z0=p.s[2]+(p.t[2]-p.s[2])*e;
+    const c=Math.cos(ang),s=Math.sin(ang),x=x0*c+z0*s,z1=-x0*s+z0*c,ct=Math.cos(.35),stt=Math.sin(.35),y=y0*ct-z1*stt,z=y0*stt+z1*ct;
+    const f=2.8/(2.8+z),sc=Math.min(W,H)*.42;return [W/2+x*f*sc,H/2+y*f*sc,f];
+  }
+  function draw(now){
+    if(!run)return;
+    if(frame++%30===0)color=getComputedStyle(root).getPropertyValue('--accent').trim()||color;
+    ang+=.0018;const k=Math.min(1,(now-t0)/6000);
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.strokeStyle=color;ctx.fillStyle=color;
+    const P=new Map(pts.map(p=>[p,proj(p,k)]));
+    ctx.lineWidth=.6;ctx.globalAlpha=.16*k;ctx.beginPath();
+    pts.forEach(p=>{const a=P.get(p),b=P.get(p.nn);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);});ctx.stroke();
+    pts.forEach(p=>{const [x,y,f]=P.get(p);ctx.globalAlpha=Math.max(.12,Math.min(.7,.2+.6*(f-.7)));
+      ctx.beginPath();ctx.arc(x,y,1.7*f,0,6.283);ctx.fill();});
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+  }
+})();
 </script>
 </body>
 </html>
