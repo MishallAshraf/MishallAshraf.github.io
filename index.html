@@ -168,6 +168,27 @@ nav.toc a.on::before,nav.toc a:hover::before{background:var(--accent);box-shadow
 .caret{box-shadow:0 0 8px var(--glow)}
 .card:hover,.card.rv.in:hover{border-color:var(--line);box-shadow:0 12px 30px -18px rgba(0,0,0,.6),0 0 0 1px var(--accent-soft)}
 
+/* narrow screens: keep hover cards inside the 16px page gutter (no sideways scroll) */
+@media(max-width:959px){.card,.post{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}}
+
+/* chart: RLS results by user, drawn in the page so it follows the theme */
+:root{--s-def:#ff8a4c;--s-fix:#4ea1ff}
+:root[data-theme="light"]{--s-def:#d9541e;--s-fix:#1f6fd1}
+.chartbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 16px 8px}
+.ch-t{font-weight:600;font-size:15px;color:var(--ink)}
+.ch-s{font-size:12px;color:var(--ink-3);margin-top:2px}
+.ch-k{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--ink-2);margin:10px 0 4px}
+.ch-k i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+i.b-def{background:var(--s-def)} i.b-fix{background:var(--s-fix)}
+.chart{display:block;width:100%;height:auto;font-family:"IBM Plex Mono",monospace}
+.chart .gl{stroke:var(--line);stroke-width:1}
+.chart .yl{fill:var(--ink-3);font-size:13px;text-anchor:end}
+.chart .xl{fill:var(--ink-2);font-size:15px;text-anchor:middle}
+.chart .ax{fill:var(--ink-3);font-size:14px;text-anchor:middle;font-family:"IBM Plex Sans",sans-serif}
+.chart .vl{fill:var(--ink-2);font-size:13px;text-anchor:middle}
+.chart path.b-def{fill:var(--s-def)} .chart path.b-fix{fill:var(--s-fix)}
+.chart path{transition:opacity .15s} .chart:hover path{opacity:.55} .chart path:hover{opacity:1}
+
 footer{color:var(--ink-3);font-size:13px;margin-top:64px}
 .theme{background:none;border:1px solid var(--line);color:var(--ink-2);border-radius:6px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer}
 </style>
@@ -228,7 +249,12 @@ footer{color:var(--ink-3);font-size:13px;margin-top:64px}
       <div class="body">
         <p>Vector search under Postgres Row Level Security returned nothing for most users, with no error. I built a benchmark (57,600 embeddings, 648 questions) to measure it, then fixed it without changing the security policy: recall@10 of 0.96 or higher at a median latency of 11 ms or less.</p>
         <figure class="fig">
-          <a href="img/rls-results-by-user.png"><img src="img/rls-results-by-user.png" width="1680" height="920" loading="lazy" alt="Bar chart: with default settings, a user who owns 50% of the table gets all 10 results, but at 10% they get 3.97, at 5% 1.98, at 1% 0.39 and at 0.1% 0.05. With the fix, every user gets all 10."></a>
+          <div class="chartbox">
+            <div class="ch-t">Smaller users lose search results, with no error</div>
+            <div class="ch-s">Average results returned, of 10 requested · 57,600 sections, 648 questions</div>
+            <div class="ch-k"><span><i class="b-def"></i>Default settings</span><span><i class="b-fix"></i>document_id filter, indexes and iterative scan</span></div>
+            <svg class="chart" viewBox="0 0 520 300" role="img" aria-labelledby="rlsc-t"><title id="rlsc-t">Average results returned, of 10 requested, by the share of the table a user owns. Default settings: 10 at 50%, 3.97 at 10%, 1.98 at 5%, 0.39 at 1%, 0.05 at 0.1%. With the fix: 10 at every share.</title><line class="gl" x1="40" x2="512" y1="250.0" y2="250.0"/><text class="yl" x="32" y="254.0">0</text><line class="gl" x1="40" x2="512" y1="204.4" y2="204.4"/><text class="yl" x="32" y="208.4">2</text><line class="gl" x1="40" x2="512" y1="158.8" y2="158.8"/><text class="yl" x="32" y="162.8">4</text><line class="gl" x1="40" x2="512" y1="113.2" y2="113.2"/><text class="yl" x="32" y="117.2">6</text><line class="gl" x1="40" x2="512" y1="67.6" y2="67.6"/><text class="yl" x="32" y="71.6">8</text><line class="gl" x1="40" x2="512" y1="22.0" y2="22.0"/><text class="yl" x="32" y="26.0">10</text><path class="b-def" d="M55.2,250V26.0q0,-4.0 4.0,-4.0h22.0q4.0,0 4.0,4.0V250Z"><title>50% of the table, default settings: 10 of 10 results</title></path><text class="vl" x="70.2" y="16.0">10</text><path class="b-fix" d="M89.2,250V26.0q0,-4.0 4.0,-4.0h22.0q4.0,0 4.0,4.0V250Z"><title>50% of the table, with the fix: 10 of 10 results</title></path><text class="vl" x="104.2" y="16.0">10</text><text class="xl" x="87.2" y="270">50%</text><path class="b-def" d="M149.6,250V163.5q0,-4.0 4.0,-4.0h22.0q4.0,0 4.0,4.0V250Z"><title>10% of the table, default settings: 3.97 of 10 results</title></path><text class="vl" x="164.6" y="153.5">3.97</text><path class="b-fix" d="M183.6,250V26.0q0,-4.0 4.0,-4.0h22.0q4.0,0 4.0,4.0V250Z"><title>10% of the table, with the fix: 10 of 10 results</title></path><text class="vl" x="198.6" y="16.0">10</text><text class="xl" x="181.6" y="270">10%</text><path class="b-def" d="M244.0,250V208.9q0,-4.0 4.0,-4.0h22.0q4.0,0 4.0,4.0V250Z"><title>5% of the table, default settings: 1.98 of 10 results</title></path><text class="vl" x="259.0" y="198.9">1.98</text><path class="b-fix" d="M278.0,250V26.0q0,-4.0 4.0,-4.0h22.0q4.0,0 4.0,4.0V250Z"><title>5% of the table, with the fix: 10 of 10 results</title></path><text class="vl" x="293.0" y="16.0">10</text><text class="xl" x="276.0" y="270">5%</text><path class="b-def" d="M338.4,250V245.1q0,-4.0 4.0,-4.0h22.0q4.0,0 4.0,4.0V250Z"><title>1% of the table, default settings: 0.39 of 10 results</title></path><text class="vl" x="353.4" y="235.1">0.39</text><path class="b-fix" d="M372.4,250V26.0q0,-4.0 4.0,-4.0h22.0q4.0,0 4.0,4.0V250Z"><title>1% of the table, with the fix: 10 of 10 results</title></path><text class="vl" x="387.4" y="16.0">10</text><text class="xl" x="370.4" y="270">1%</text><path class="b-def" d="M432.8,250V250.0q0,-1.1 1.1,-1.1h27.7q1.1,0 1.1,1.1V250Z"><title>0.1% of the table, default settings: 0.05 of 10 results</title></path><text class="vl" x="447.8" y="242.9">0.05</text><path class="b-fix" d="M466.8,250V26.0q0,-4.0 4.0,-4.0h22.0q4.0,0 4.0,4.0V250Z"><title>0.1% of the table, with the fix: 10 of 10 results</title></path><text class="vl" x="481.8" y="16.0">10</text><text class="xl" x="464.8" y="270">0.1%</text><text class="ax" x="276.0" y="294">Share of the table the user owns</text></svg>
+          </div>
           <figcaption>The smaller a user's share of the table, the fewer results they get back, with no error. With the fix, everyone gets all 10.</figcaption>
         </figure>
         <p><a class="try" href="demos/rls/">Try the interactive explorer <span class="ta">→</span></a></p>
