@@ -8,12 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <style>
-:root{--bg:#f7f6f2;--surface:#fff;--ink:#1c1b19;--ink-2:#55524c;--ink-3:#8a867e;--line:#e4e1d9;--accent:#1f6f5c;--accent-soft:#e3efe9}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141413;--surface:#1c1c1a;--ink:#ecebe6;--ink-2:#b3afa6;--ink-3:#7f7b73;--line:#2c2b28;--accent:#6cc4a6;--accent-soft:#1d2e28}}
-:root[data-theme="dark"]{--bg:#141413;--surface:#1c1c1a;--ink:#ecebe6;--ink-2:#b3afa6;--ink-3:#7f7b73;--line:#2c2b28;--accent:#6cc4a6;--accent-soft:#1d2e28}
+/* Dark is the default, as on the home page; a visitor who picked light there gets light here. */
+:root{--bg:#0a0e0d;--surface:#111816;--ink:#e9eeeb;--ink-2:#a8b4ae;--ink-3:#6d7a74;--line:#1e2a26;--accent:#3ee0b0;--accent-soft:rgba(62,224,176,.1);--halo:rgba(62,224,176,.07);color-scheme:dark}
+:root[data-theme="light"]{--bg:#f7f6f2;--surface:#fff;--ink:#1c1b19;--ink-2:#55524c;--ink-3:#8a867e;--line:#e4e1d9;--accent:#1f6f5c;--accent-soft:#e3efe9;--halo:rgba(31,111,92,.04);color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:radial-gradient(900px 520px at 10% -10%,var(--halo),transparent 65%),var(--bg);background-attachment:fixed;color:var(--ink);font:17px/1.7 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}
 .wrap{max-width:680px;margin:0 auto;padding:48px 16px 96px}
 .back{font-size:14px;text-decoration:none;color:var(--ink-3)}
