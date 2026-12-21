@@ -230,6 +230,7 @@ footer{color:var(--ink-3);font-size:13px;margin-top:64px}
     <strong><span class="dot"></span>Now</strong>
     <ul>
       <li>New post: <a href="posts/chatbot-evals.html">Your chatbot's eval set has to come from its own failures</a>.</li>
+      <li>New demo: <a href="demos/camillo/">Camillo replay</a>, the math tutor in Roman Urdu, recorded live.</li>
       <li>New demo: <a href="demos/rls/">RLS Search Explorer</a>, an interactive look at search results lost under Row Level Security.</li>
       <li>New demo: <a href="demos/rag/">agentic RAG replay</a>, my chat frontend playing back real recorded answers.</li>
       <li>Revising my paper on multi-agent legal summarization.</li>
@@ -296,7 +297,7 @@ footer{color:var(--ink-3);font-size:13px;margin-top:64px}
       <div class="body">
         <p>A math tutor for students in Pakistan, in English and Roman Urdu. It answers from one textbook with page citations, checks its own arithmetic with SymPy, and gives hints rather than answers. Answers given away went from 24 of 24 to 0, and wrong worked solutions flagged from 14 to 20 of 20, on small test sets I wrote for it.</p>
         <p>It runs on a bot-builder engine I built under it: a LangGraph agent with guards and a fact check, Postgres with pgvector, Redis, and a FastAPI backend streaming to a React app. Each bot is one YAML file, and every significant choice has a written decision record.</p>
-        <p><a class="try" href="demos/rag/">Replay the engine's first bot, a research assistant <span class="ta">→</span></a></p>
+        <p><a class="try" href="demos/camillo/">Try the Camillo replay <span class="ta">→</span></a></p>
       </div>
       <ul class="tags"><li>LangGraph</li><li>Postgres</li><li>pgvector</li><li>FastAPI</li><li>React</li><li>SymPy</li></ul>
     </div>
