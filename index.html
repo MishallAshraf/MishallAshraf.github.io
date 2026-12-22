@@ -191,12 +191,42 @@ i.b-def{background:var(--s-def)} i.b-fix{background:var(--s-fix)}
 
 footer{color:var(--ink-3);font-size:13px;margin-top:64px}
 .theme{background:none;border:1px solid var(--line);color:var(--ink-2);border-radius:6px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer}
+
+/* bitmoji and tool icons (icons: Simple Icons, CC0, drawn in the theme's colours) */
+.me{display:block;width:112px;height:auto;margin:0 0 18px -6px;filter:brightness(1.06) saturate(1.06) drop-shadow(0 0 1px rgba(62,224,176,.35)) drop-shadow(0 6px 18px var(--glow));transform-origin:50% 90%;transition:transform .3s}
+.me:hover{transform:rotate(-4deg) scale(1.04)}
+@media(min-width:960px){.me{width:124px}}
+:root[data-theme="light"] .me{filter:drop-shadow(0 6px 14px rgba(28,27,25,.18))}
+@media(min-width:960px) and (max-height:820px){.me{width:84px;margin-bottom:10px}.side{padding-top:48px}}
+@media(prefers-reduced-motion:reduce){.me,.me:hover{transition:none;transform:none}}
+.ic{display:inline-block;width:1em;height:1em;flex:none;background:currentColor;vertical-align:-.15em;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.ic-python{--i:url(https://cdn.simpleicons.org/python)}
+.ic-fastapi{--i:url(https://cdn.simpleicons.org/fastapi)}
+.ic-postgres{--i:url(https://cdn.simpleicons.org/postgresql)}
+.ic-docker{--i:url(https://cdn.simpleicons.org/docker)}
+.ic-langchain{--i:url(https://cdn.simpleicons.org/langchain)}
+.ic-langgraph{--i:url(https://cdn.simpleicons.org/langgraph)}
+.ic-hf{--i:url(https://cdn.simpleicons.org/huggingface)}
+.ic-ts{--i:url(https://cdn.simpleicons.org/typescript)}
+.ic-react{--i:url(https://cdn.simpleicons.org/react)}
+.ic-redis{--i:url(https://cdn.simpleicons.org/redis)}
+.ic-claude{--i:url(https://cdn.simpleicons.org/claude)}
+.ic-mcp{--i:url(https://cdn.simpleicons.org/modelcontextprotocol)}
+.ic-otel{--i:url(https://cdn.simpleicons.org/opentelemetry)}
+.ic-crewai{--i:url(https://cdn.simpleicons.org/crewai)}
+.ic-sympy{--i:url(https://cdn.simpleicons.org/sympy)}
+.tags li{display:inline-flex;align-items:center;gap:5px}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.stack li{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);padding:6px 11px;border-radius:8px;transition:color .2s,border-color .2s,box-shadow .2s}
+.stack li .ic{font-size:16px;color:var(--accent)}
+.stack li:hover{color:var(--ink);border-color:var(--accent);box-shadow:0 0 16px -6px var(--glow)}
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <header class="side">
+  <img class="me" src="img/mishal-bitmoji.webp" width="279" height="300" alt="Cartoon avatar of Mishal Ashraf">
   <h1>Mishal Ashraf</h1>
   <p class="role">AI Engineer</p>
   <!-- fx 4: typing line -->
@@ -262,7 +292,7 @@ footer{color:var(--ink-3);font-size:13px;margin-top:64px}
         <p>I then turned it into a regression eval for AI coding agents, submitted to Supabase (<a href="https://github.com/supabase/evals/pull/488">open PR #488</a>). It caught Claude Code returning results in the wrong order.</p>
       </div>
       <p class="lesson"><b>Lesson:</b> the worst retrieval bugs don't throw errors. They just return less.</p>
-      <ul class="tags"><li>pgvector</li><li>Postgres</li><li>RLS</li><li>Evals</li><li>TypeScript</li></ul>
+      <ul class="tags"><li>pgvector</li><li><i class="ic ic-postgres" aria-hidden="true"></i>Postgres</li><li>RLS</li><li>Evals</li><li><i class="ic ic-ts" aria-hidden="true"></i>TypeScript</li></ul>
     </div>
   </article>
 
@@ -285,7 +315,7 @@ footer{color:var(--ink-3);font-size:13px;margin-top:64px}
         <p>The gate fails on duplicate recall, and I've left it that way. Before the last run I wrote down a stopping rule: run each duplicate case 5 times, change nothing after seeing the result, and keep the threshold. Recall came out at 20 of 40, and every case went 5 of 5 or 0 of 5. So the misses are systematic, not noise: the earlier swings came from my own changes between runs.</p>
       </div>
       <p class="lesson"><b>Lesson:</b> repeat a run before you call a result noise. Mine turned out to be systematic.</p>
-      <ul class="tags"><li>LangGraph</li><li>Hybrid search</li><li>CI evals</li><li>Python</li></ul>
+      <ul class="tags"><li><i class="ic ic-langgraph" aria-hidden="true"></i>LangGraph</li><li>Hybrid search</li><li>CI evals</li><li><i class="ic ic-python" aria-hidden="true"></i>Python</li></ul>
     </div>
   </article>
 
@@ -299,7 +329,7 @@ footer{color:var(--ink-3);font-size:13px;margin-top:64px}
         <p>It runs on a bot-builder engine I built under it: a LangGraph agent with guards and a fact check, Postgres with pgvector, Redis, and a FastAPI backend streaming to a React app. Each bot is one YAML file, and every significant choice has a written decision record.</p>
         <p><a class="try" href="demos/camillo/">Try the Camillo replay <span class="ta">→</span></a></p>
       </div>
-      <ul class="tags"><li>LangGraph</li><li>Postgres</li><li>pgvector</li><li>FastAPI</li><li>React</li><li>SymPy</li></ul>
+      <ul class="tags"><li><i class="ic ic-langgraph" aria-hidden="true"></i>LangGraph</li><li><i class="ic ic-postgres" aria-hidden="true"></i>Postgres</li><li>pgvector</li><li><i class="ic ic-fastapi" aria-hidden="true"></i>FastAPI</li><li><i class="ic ic-react" aria-hidden="true"></i>React</li><li><i class="ic ic-sympy" aria-hidden="true"></i>SymPy</li></ul>
     </div>
   </article>
 
@@ -372,12 +402,28 @@ footer{color:var(--ink-3);font-size:13px;margin-top:64px}
 
 <section id="skills">
   <h2>Skills</h2>
+  <ul class="stack" aria-label="Tools I use">
+    <li><i class="ic ic-python" aria-hidden="true"></i>Python</li>
+    <li><i class="ic ic-fastapi" aria-hidden="true"></i>FastAPI</li>
+    <li><i class="ic ic-postgres" aria-hidden="true"></i>PostgreSQL</li>
+    <li><i class="ic ic-redis" aria-hidden="true"></i>Redis</li>
+    <li><i class="ic ic-docker" aria-hidden="true"></i>Docker</li>
+    <li><i class="ic ic-langgraph" aria-hidden="true"></i>LangGraph</li>
+    <li><i class="ic ic-langchain" aria-hidden="true"></i>LangChain</li>
+    <li><i class="ic ic-crewai" aria-hidden="true"></i>CrewAI</li>
+    <li><i class="ic ic-hf" aria-hidden="true"></i>Hugging Face</li>
+    <li><i class="ic ic-claude" aria-hidden="true"></i>Claude Code</li>
+    <li><i class="ic ic-mcp" aria-hidden="true"></i>MCP</li>
+    <li><i class="ic ic-otel" aria-hidden="true"></i>OpenTelemetry</li>
+    <li><i class="ic ic-ts" aria-hidden="true"></i>TypeScript</li>
+    <li><i class="ic ic-react" aria-hidden="true"></i>React</li>
+  </ul>
   <dl class="skills">
     <dt>GenAI &amp; retrieval</dt><dd>RAG, hybrid search, reranking, embeddings, tool-calling agents, multi-agent systems, quantization</dd>
     <dt>Evaluation</dt><dd>Golden sets, regression evals, deterministic scorers, LLM-as-judge, faithfulness audits, ROUGE, BERTScore</dd>
     <dt>Observability</dt><dd>OpenTelemetry, Langfuse, Axiom, tracing</dd>
     <dt>Frameworks &amp; tools</dt><dd>LangGraph, LangChain, CrewAI, Hugging Face Transformers, MCP, Claude Code, Docker</dd>
-    <dt>Data</dt><dd>PostgreSQL, pgvector, pgvectorscale (DiskANN), Supabase, Chroma</dd>
+    <dt>Data</dt><dd>PostgreSQL, pgvector, pgvectorscale (DiskANN), Chroma</dd>
     <dt>Languages</dt><dd>Python, SQL, TypeScript</dd>
   </dl>
 </section>
